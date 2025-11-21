@@ -1,0 +1,21 @@
+<div class="container">
+    @if (orders) {
+    <table class="table">
+        <thead>
+            <th>Id</th> <th>customer Id</th> <th>Billing Date</th>
+        </thead>
+        <tbody>
+            @for (o of orders; track o) {
+                <tr>
+                    <td>{{o.id}}</td>
+                    <td>{{o.customerId}}</td>
+                    <td>{{o.billingDate | date : 'dd/MM/yyyy'}}</td>
+                    <dt>
+                        <button class="btn btn-success" (click)="getOrderDetails(o)">Orders Details</button>
+                    </dt>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+</div>
